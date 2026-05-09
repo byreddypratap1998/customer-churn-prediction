@@ -1,0 +1,70 @@
+══════════════════════════════════════════════════════════════════
+  RESUME PROJECT SECTION — ATS-OPTIMISED
+══════════════════════════════════════════════════════════════════
+
+OPTION A  (Concise — for 1-page resumes)
+─────────────────────────────────────────
+Customer Churn Prediction System  |  Python · Scikit-learn · Streamlit
+• Engineered features from IBM Telco dataset (7,043 records, 20+ attributes)
+  and performed EDA to surface key churn drivers (tenure, contract type, billing).
+• Built Logistic Regression and Random Forest classifiers; achieved 80.5% accuracy
+  and 0.847 ROC-AUC on the held-out test set.
+• Deployed an interactive Streamlit application that generates real-time churn
+  probability scores and personalised retention recommendations for business teams.
+
+
+OPTION B  (Detailed — for 2-page resumes or project sections)
+──────────────────────────────────────────────────────────────
+Customer Churn Prediction System                                   [GitHub Link]
+Technologies: Python, Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn, Streamlit
+
+• Conducted end-to-end EDA on IBM Telco Customer Churn dataset (7,043 customers),
+  identifying that month-to-month contracts, fiber optic subscriptions, and electronic
+  check payments were the strongest predictors of churn.
+• Performed feature engineering including tenure banding, average monthly spend
+  derivation, and add-on service aggregation, improving model signal quality.
+• Trained and evaluated Logistic Regression and Random Forest classifiers using
+  stratified train/test splits; optimised for ROC-AUC (0.847) and F1-score.
+• Produced evaluation artefacts — confusion matrix, ROC curve, and feature
+  importance charts — to communicate model behaviour to non-technical stakeholders.
+• Developed a production-style Streamlit application with sidebar input controls,
+  live churn probability gauge, risk classification, and prioritised retention
+  recommendations, enabling self-serve analysis by business analysts.
+
+
+OPTION C  (Bullet-only — for LinkedIn / ATS parsers)
+─────────────────────────────────────────────────────
+• Predicted customer churn using Logistic Regression and Random Forest on IBM Telco
+  dataset; achieved 80.5% accuracy and 0.847 ROC-AUC score.
+• Performed exploratory data analysis, feature engineering, and preprocessing on
+  7,043 structured customer records with 20+ features.
+• Evaluated models with accuracy, precision, recall, F1-score, confusion matrix,
+  and ROC curve; presented insights with Matplotlib and Seaborn visualisations.
+• Deployed an interactive Streamlit web application for real-time churn prediction
+  and business retention recommendations.
+
+
+══════════════════════════════════════════════════════════════════
+  INTERVIEW TALKING POINTS
+══════════════════════════════════════════════════════════════════
+
+Q: Why did you choose Random Forest over Logistic Regression?
+A: Random Forest handles non-linear feature interactions well (e.g., the combined
+   effect of high monthly charges AND short tenure) and is robust to outliers in
+   billing amounts. It also provides direct feature importance rankings useful for
+   business storytelling. Logistic Regression served as an interpretable baseline.
+
+Q: What was the biggest preprocessing challenge?
+A: TotalCharges was stored as a string with blank values for new customers (tenure=0).
+   I coerced it to numeric, median-imputed missing values, and also created an
+   avg_monthly_spend feature to handle the tenure=0 edge case gracefully.
+
+Q: How did you handle class imbalance?
+A: The dataset has ~26.5% churn (moderate imbalance). I used stratified splits to
+   preserve the ratio in train/test sets and optimised for ROC-AUC rather than raw
+   accuracy, which better captures model discrimination under imbalance.
+
+Q: What would you do differently at a larger scale?
+A: I would introduce SMOTE for oversampling, experiment with XGBoost or LightGBM,
+   add SHAP explainability, wrap the model in a FastAPI endpoint, containerise with
+   Docker, and set up MLflow for experiment tracking.
